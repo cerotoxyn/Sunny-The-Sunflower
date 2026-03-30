@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bkyev0oxyai8l"]
+
+[ext_resource type="Script" uid="uid://txif7fy4adoh" path="res://scripts/level_complete_screen.gd" id="1_35ovi"]
+[ext_resource type="FontFile" uid="uid://dhdc5he0yegrk" path="res://assets/fonts/C&C Red Alert [INET].ttf" id="2_mcvgn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_du5ev"]
+font = ExtResource("2_mcvgn")
+font_size = 60
+
+[node name="LevelCompleteScreen" type="Control" unique_id=902000145]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_35ovi")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1121686414]
+layout_mode = 0
+offset_left = 407.0
+offset_top = 333.0
+offset_right = 777.0
+offset_bottom = 393.0
+text = "LEVEL COMPLETE!"
+label_settings = SubResource("LabelSettings_du5ev")
+
+[node name="NextButton" type="Button" parent="." unique_id=1593750888]
+layout_mode = 0
+offset_left = 538.0
+offset_top = 432.0
+offset_right = 636.0
+offset_bottom = 463.0
+text = "NEXT LEVEL"

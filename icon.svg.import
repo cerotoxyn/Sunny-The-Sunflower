@@ -1,0 +1,60 @@
+extends Node2D
+
+@onready var start_scene: Control = $StartScene
+@onready var level_root: Node2D = $LevelRoot
+@onready var hud: CanvasLayer = $HUD
+@onready var player = $LevelRoot/TextureRect/Player
+@onready var game_over_screen: Control = $GameOverScreen
+@onready var level_complete_screen: Control = $LevelCompleteScreen
+@onready var goal_area: Area2D = $LevelRoot/GoalArea
+@onready var bgm_player: AudioStreamPlayer = $BGMPlayer
+
+var level_ended: bool = false
+
+func _ready() -> void:
+	start_scene.start_requested.connect(_on_start_requested)
+	game_over_screen.retry_requested.connect(_on_retry_requested)
+	level_complete_screen.next_requested.connect(_on_next_requested)
+
+	player.death_animation_finished.connect(_on_player_death_animation_finished)
+	goal_area.level_completed.connect(_on_level_completed)
+
+	start_scene.visible = true
+	level_root.visible = false
+	hud.visible = false
+	game_over_screen.visible = false
+	level_complete_screen.visible = false
+	player.set_physics_process(false)
+
+	if bgm_player and not bgm_player.playing:
+		bgm_player.play()
+
+func _on_start_requested() -> void:
+	start_scene.queue_free()
+	level_root.visible = true
+	hud.visible = true
+	player.set_physics_process(true)
+
+func _on_player_death_animation_finished() -> void:
+	if level_ended:
+		return
+
+	level_ended = true
+	hud.visible = false
+	game_over_screen.visible = true
+	player.set_physics_process(false)
+
+func _on_level_completed() -> void:
+	if level_ended:
+		return
+
+	level_ended = true
+	hud.visible = false
+	level_complete_screen.visible = true
+	player.set_physics_process(false)
+
+func _on_retry_requested() -> void:
+	get_tree().reload_current_scene()
+
+func _on_next_requested() -> void:
+	get_tree().reload_current_scene()

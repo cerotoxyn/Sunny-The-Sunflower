@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dg2qnvincl2o4"]
+
+[ext_resource type="Script" uid="uid://djycsbsjdxpum" path="res://scripts/mushroom.gd" id="1_0bdi0"]
+[ext_resource type="Texture2D" uid="uid://66lfswoogbh0" path="res://assets/images/enemy/Mushroom-Walk.png" id="1_b0s10"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bdi0"]
+atlas = ExtResource("1_b0s10")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxrkd"]
+atlas = ExtResource("1_b0s10")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6c3h1"]
+atlas = ExtResource("1_b0s10")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4pa7"]
+atlas = ExtResource("1_b0s10")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jekqn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bdi0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxrkd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6c3h1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4pa7")
+}],
+"loop": true,
+"name": &"Walk",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6rddh"]
+radius = 18.027756
+
+[node name="Mushroom" type="Area2D" unique_id=1901625960]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_0bdi0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=841941671]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_jekqn")
+animation = &"Walk"
+autoplay = "Walk"
+frame_progress = 0.61279124
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=718001103]
+shape = SubResource("CircleShape2D_6rddh")
+
+[node name="Timer" type="Timer" parent="." unique_id=277951531]
+wait_time = 2.0
+autostart = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
